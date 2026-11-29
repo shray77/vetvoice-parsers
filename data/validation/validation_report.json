@@ -1,31 +1,39 @@
 {
-  "total_drugs": 2401,
-  "checked_drugs": 2401,
-  "matched_drugs": 2352,
-  "discrepancies_count": 949,
-  "fixed_drugs": 14,
+  "total_drugs": 3837,
+  "checked_drugs": 3837,
+  "matched_drugs": 2430,
+  "discrepancies_count": 1071,
+  "fixed_drugs": 52,
   "sources_used": [
     "vetprotocol (1657 записей)",
     "vetlek (398 записей)",
     "fsvps (2341 записей)"
   ],
   "discrepancies_by_severity": {
-    "info": 337,
-    "warning": 612,
-    "error": 0
+    "info": 403,
+    "warning": 665,
+    "error": 3
   },
   "discrepancies_by_field": {
-    "dose_per_kg": 421,
+    "dose_per_kg": 471,
     "animal_specific.Собаки.dose_per_kg": 256,
-    "animals.missing.Собаки": 84,
+    "animals.missing.Собаки": 95,
+    "inn": 47,
+    "animals.missing.Кролики": 40,
     "animal_specific.Птица.dose_per_kg": 40,
-    "animals.missing.Кролики": 34,
-    "animals.missing.Свиньи": 34,
-    "inn": 31,
-    "animals.missing.Птица": 21,
-    "animal_specific.missing": 20,
+    "animals.missing.Свиньи": 36,
+    "animal_specific.missing": 24,
+    "animals.missing.Птица": 23,
+    "side_effects": 9,
+    "animal_specific.Птица": 8,
     "animal_specific.Свиньи.dose_per_kg": 7,
-    "animal_specific.Кролики.dose_per_kg": 1
+    "animal_specific.Собаки": 7,
+    "contraindications.pregnancy": 3,
+    "animal_specific.Кролики.dose_per_kg": 1,
+    "animal_specific.Свиньи": 1,
+    "animal_specific.КРС": 1,
+    "animal_specific.Кошки": 1,
+    "animal_specific.Пушные звери": 1
   },
   "discrepancies": [
     {
@@ -2685,6 +2693,26 @@
       "notes": "Расхождение для Собаки: vetvoice=5, vetprotocol=75.0 — требуется ручная проверка"
     },
     {
+      "drug_id": 455,
+      "drug_name": "Бинакар Rus",
+      "field": "animal_specific.missing",
+      "vetvoice_value": {
+        "animals": [
+          "Собаки",
+          "Кошки"
+        ],
+        "dose_per_kg": 10,
+        "animal_specific_keys": [
+          "Собаки"
+        ]
+      },
+      "source_value": null,
+      "source": "self",
+      "severity": "warning",
+      "suggested_fix": null,
+      "notes": "Препарат указан для 2 видов (Собаки, Кошки), но animal_specific неполный. Дозировка для разных видов часто различается — нужно заполнить animal_specific для каждого вида."
+    },
+    {
       "drug_id": 457,
       "drug_name": "Энростин® Макс",
       "field": "dose_per_kg",
@@ -3931,23 +3959,19 @@
       "drug_id": 687,
       "drug_name": "Мелоксидил®",
       "field": "animal_specific.Собаки.dose_per_kg",
-      "vetvoice_value": 0.1,
+      "vetvoice_value": 0.2,
       "source_value": 0.3,
       "source": "vetprotocol",
       "severity": "warning",
       "suggested_fix": null,
-      "notes": "Расхождение для Собаки: vetvoice=0.1, vetprotocol=0.3 — требуется ручная проверка"
+      "notes": "Расхождение для Собаки: vetvoice=0.2, vetprotocol=0.3 — требуется ручная проверка"
     },
     {
       "drug_id": 687,
       "drug_name": "Мелоксидил®",
       "field": "animals.missing.Кролики",
       "vetvoice_value": [
-        "Собаки",
-        "Кошки",
-        "КРС",
-        "Свиньи",
-        "Лошади"
+        "Собаки"
       ],
       "source_value": "Кролики",
       "source": "vetprotocol",
@@ -3960,17 +3984,26 @@
       "drug_name": "Мелоксидил®",
       "field": "animals.missing.Птица",
       "vetvoice_value": [
-        "Собаки",
-        "Кошки",
-        "КРС",
-        "Свиньи",
-        "Лошади"
+        "Собаки"
       ],
       "source_value": "Птица",
       "source": "vetprotocol",
       "severity": "info",
       "suggested_fix": null,
       "notes": "vetprotocol знает дозу для Птица (1.0 мг/кг), но в vetvoice.animals этого вида нет."
+    },
+    {
+      "drug_id": 687,
+      "drug_name": "Мелоксидил®",
+      "field": "animals.missing.Свиньи",
+      "vetvoice_value": [
+        "Собаки"
+      ],
+      "source_value": "Свиньи",
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol знает дозу для Свиньи (0.4 мг/кг), но в vetvoice.animals этого вида нет."
     },
     {
       "drug_id": 691,
@@ -4697,6 +4730,26 @@
     {
       "drug_id": 827,
       "drug_name": "ИРИС капли глазные",
+      "field": "animal_specific.missing",
+      "vetvoice_value": {
+        "animals": [
+          "Собаки",
+          "Кошки"
+        ],
+        "dose_per_kg": 4,
+        "animal_specific_keys": [
+          "Собаки"
+        ]
+      },
+      "source_value": null,
+      "source": "self",
+      "severity": "warning",
+      "suggested_fix": null,
+      "notes": "Препарат указан для 2 видов (Собаки, Кошки), но animal_specific неполный. Дозировка для разных видов часто различается — нужно заполнить animal_specific для каждого вида."
+    },
+    {
+      "drug_id": 827,
+      "drug_name": "ИРИС капли глазные",
       "field": "animal_specific.Собаки.dose_per_kg",
       "vetvoice_value": 3,
       "source_value": 14.0,
@@ -4710,7 +4763,8 @@
       "drug_name": "ИРИС капли глазные",
       "field": "animals.missing.Свиньи",
       "vetvoice_value": [
-        "Собаки"
+        "Собаки",
+        "Кошки"
       ],
       "source_value": "Свиньи",
       "source": "vetprotocol",
@@ -6204,6 +6258,26 @@
     {
       "drug_id": 1222,
       "drug_name": "Форвет® капли глазные 0,004%",
+      "field": "animal_specific.missing",
+      "vetvoice_value": {
+        "animals": [
+          "Собаки",
+          "Кошки"
+        ],
+        "dose_per_kg": 50,
+        "animal_specific_keys": [
+          "Собаки"
+        ]
+      },
+      "source_value": null,
+      "source": "self",
+      "severity": "warning",
+      "suggested_fix": null,
+      "notes": "Препарат указан для 2 видов (Собаки, Кошки), но animal_specific неполный. Дозировка для разных видов часто различается — нужно заполнить animal_specific для каждого вида."
+    },
+    {
+      "drug_id": 1222,
+      "drug_name": "Форвет® капли глазные 0,004%",
       "field": "animal_specific.Собаки.dose_per_kg",
       "vetvoice_value": 50,
       "source_value": 250.0,
@@ -7378,6 +7452,26 @@
       "severity": "warning",
       "suggested_fix": null,
       "notes": "Расхождение в дозе: vetvoice=5, vetprotocol=25.0 для Собаки — требуется ручная проверка"
+    },
+    {
+      "drug_id": 1493,
+      "drug_name": "Цитодерм капли ушные противогрибковые+",
+      "field": "animal_specific.missing",
+      "vetvoice_value": {
+        "animals": [
+          "Собаки",
+          "Кошки"
+        ],
+        "dose_per_kg": 5,
+        "animal_specific_keys": [
+          "Собаки"
+        ]
+      },
+      "source_value": null,
+      "source": "self",
+      "severity": "warning",
+      "suggested_fix": null,
+      "notes": "Препарат указан для 2 видов (Собаки, Кошки), но animal_specific неполный. Дозировка для разных видов часто различается — нужно заполнить animal_specific для каждого вида."
     },
     {
       "drug_id": 1493,
@@ -11245,6 +11339,1684 @@
       "severity": "info",
       "suggested_fix": null,
       "notes": "Расхождение для Собаки: vetvoice=15, vetprotocol=150.0 — требуется ручная проверка"
+    },
+    {
+      "drug_id": 2402,
+      "drug_name": "АВЗмонензин 20, 40",
+      "field": "contraindications.pregnancy",
+      "vetvoice_value": false,
+      "source_value": true,
+      "source": "fsvps",
+      "severity": "error",
+      "suggested_fix": true,
+      "notes": "fsvps (госреестр) прямо указывает противопоказание при беременности, vetvoice — нет"
+    },
+    {
+      "drug_id": 2403,
+      "drug_name": "Адеметионин-ЭНДОФАРМ",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 100.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 100.0 мг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 2404,
+      "drug_name": "Амоксициллин-НФ 80% (водорастворимый)",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 7.0,
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": 7.0,
+      "notes": "vetprotocol указывает дозу 7.0 мг/кг для Собаки"
+    },
+    {
+      "drug_id": 2405,
+      "drug_name": "Вентровитал",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 500.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 500.0 мг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 2405,
+      "drug_name": "Вентровитал",
+      "field": "animals.missing.Кролики",
+      "vetvoice_value": [
+        "Кошки",
+        "Собаки"
+      ],
+      "source_value": "Кролики",
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol знает дозу для Кролики (50.0 мг/кг), но в vetvoice.animals этого вида нет."
+    },
+    {
+      "drug_id": 2406,
+      "drug_name": "Ветгаба для инъекций",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 20.0,
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": 20.0,
+      "notes": "vetprotocol указывает дозу 20.0 мг/кг для Собаки"
+    },
+    {
+      "drug_id": 2406,
+      "drug_name": "Ветгаба для инъекций",
+      "field": "animal_specific.Собаки",
+      "vetvoice_value": null,
+      "source_value": {
+        "dose_per_kg": 30.0,
+        "dose_unit": "мг/кг",
+        "frequency": "",
+        "method": "перорально",
+        "course_days": "",
+        "notes": "3-5 мг/кг внутрь каждые 8 часов.; однократная доза 25-30 мг/кг перорально/ректально, за 90 минут до стрессового события. Максимальный эффект наблюдается через 2-3 часа после приема препарата. Кошки:"
+      },
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": {
+        "animal": "Собаки",
+        "data": {
+          "dose_per_kg": 30.0,
+          "dose_unit": "мг/кг",
+          "frequency": "",
+          "method": "перорально",
+          "course_days": "",
+          "notes": "3-5 мг/кг внутрь каждые 8 часов.; однократная доза 25-30 мг/кг перорально/ректально, за 90 минут до стрессового события. Максимальный эффект наблюдается через 2-3 часа после приема препарата. Кошки:"
+        }
+      },
+      "notes": "vetvoice.animals содержит 'Собаки', но в animal_specific его нет. vetprotocol указывает дозу 30.0 мг/кг."
+    },
+    {
+      "drug_id": 2406,
+      "drug_name": "Ветгаба для инъекций",
+      "field": "animals.missing.Кролики",
+      "vetvoice_value": [
+        "Кошки",
+        "Лошади",
+        "Собаки"
+      ],
+      "source_value": "Кролики",
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol знает дозу для Кролики (50.0 мг/кг), но в vetvoice.animals этого вида нет."
+    },
+    {
+      "drug_id": 2407,
+      "drug_name": "ВЕТКЕТАЛ",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 2.0,
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": 2.0,
+      "notes": "vetprotocol указывает дозу 2.0 мг/кг для Собаки"
+    },
+    {
+      "drug_id": 2407,
+      "drug_name": "ВЕТКЕТАЛ",
+      "field": "animals.missing.Собаки",
+      "vetvoice_value": [
+        "КРС",
+        "Лошади",
+        "Свиньи"
+      ],
+      "source_value": "Собаки",
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol знает дозу для Собаки (2.0 мг/кг), но в vetvoice.animals этого вида нет."
+    },
+    {
+      "drug_id": 2408,
+      "drug_name": "Веткомплит™",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 6.0,
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": 6.0,
+      "notes": "vetprotocol указывает дозу 6.0 мг/кг для Собаки"
+    },
+    {
+      "drug_id": 2408,
+      "drug_name": "Веткомплит™",
+      "field": "animal_specific.Собаки",
+      "vetvoice_value": null,
+      "source_value": {
+        "dose_per_kg": 6.0,
+        "dose_unit": "мг/кг",
+        "frequency": "",
+        "method": "",
+        "course_days": "",
+        "notes": "профилактики блох и сердечных червей применять ежемесячно"
+      },
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": {
+        "animal": "Собаки",
+        "data": {
+          "dose_per_kg": 6.0,
+          "dose_unit": "мг/кг",
+          "frequency": "",
+          "method": "",
+          "course_days": "",
+          "notes": "профилактики блох и сердечных червей применять ежемесячно"
+        }
+      },
+      "notes": "vetvoice.animals содержит 'Собаки', но в animal_specific его нет. vetprotocol указывает дозу 6.0 мг/кг."
+    },
+    {
+      "drug_id": 2410,
+      "drug_name": "Габапентин-АСТРА таблетки",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 20.0,
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": 20.0,
+      "notes": "vetprotocol указывает дозу 20.0 мг/кг для Собаки"
+    },
+    {
+      "drug_id": 2410,
+      "drug_name": "Габапентин-АСТРА таблетки",
+      "field": "animal_specific.Собаки",
+      "vetvoice_value": null,
+      "source_value": {
+        "dose_per_kg": 30.0,
+        "dose_unit": "мг/кг",
+        "frequency": "",
+        "method": "перорально",
+        "course_days": "",
+        "notes": "3-5 мг/кг внутрь каждые 8 часов.; однократная доза 25-30 мг/кг перорально/ректально, за 90 минут до стрессового события. Максимальный эффект наблюдается через 2-3 часа после приема препарата. Кошки:"
+      },
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": {
+        "animal": "Собаки",
+        "data": {
+          "dose_per_kg": 30.0,
+          "dose_unit": "мг/кг",
+          "frequency": "",
+          "method": "перорально",
+          "course_days": "",
+          "notes": "3-5 мг/кг внутрь каждые 8 часов.; однократная доза 25-30 мг/кг перорально/ректально, за 90 минут до стрессового события. Максимальный эффект наблюдается через 2-3 часа после приема препарата. Кошки:"
+        }
+      },
+      "notes": "vetvoice.animals содержит 'Собаки', но в animal_specific его нет. vetprotocol указывает дозу 30.0 мг/кг."
+    },
+    {
+      "drug_id": 2410,
+      "drug_name": "Габапентин-АСТРА таблетки",
+      "field": "animals.missing.Кролики",
+      "vetvoice_value": [
+        "Кошки",
+        "Собаки"
+      ],
+      "source_value": "Кролики",
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol знает дозу для Кролики (50.0 мг/кг), но в vetvoice.animals этого вида нет."
+    },
+    {
+      "drug_id": 2411,
+      "drug_name": "ГЕПАВЕТАРИУМ®",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 100.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 100.0 мг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 2412,
+      "drug_name": "Зитринал® 100",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 10.0,
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": 10.0,
+      "notes": "vetprotocol указывает дозу 10.0 мг/кг для Собаки"
+    },
+    {
+      "drug_id": 2412,
+      "drug_name": "Зитринал® 100",
+      "field": "animals.missing.Собаки",
+      "vetvoice_value": [
+        "КРС",
+        "Свиньи"
+      ],
+      "source_value": "Собаки",
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol знает дозу для Собаки (10.0 мг/кг), но в vetvoice.animals этого вида нет."
+    },
+    {
+      "drug_id": 2413,
+      "drug_name": "Кардико™",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 0.3,
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": 0.3,
+      "notes": "vetprotocol указывает дозу 0.3 мг/кг для Собаки"
+    },
+    {
+      "drug_id": 2413,
+      "drug_name": "Кардико™",
+      "field": "animal_specific.Собаки",
+      "vetvoice_value": null,
+      "source_value": {
+        "dose_per_kg": 1.25,
+        "dose_unit": "мг/кг",
+        "frequency": "",
+        "method": "",
+        "course_days": "",
+        "notes": ""
+      },
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": {
+        "animal": "Собаки",
+        "data": {
+          "dose_per_kg": 1.25,
+          "dose_unit": "мг/кг",
+          "frequency": "",
+          "method": "",
+          "course_days": "",
+          "notes": ""
+        }
+      },
+      "notes": "vetvoice.animals содержит 'Собаки', но в animal_specific его нет. vetprotocol указывает дозу 1.25 мг/кг."
+    },
+    {
+      "drug_id": 2415,
+      "drug_name": "Мелоксикам Апиценна суспензия",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 0.2,
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": 0.2,
+      "notes": "vetprotocol указывает дозу 0.2 мг/кг для Собаки"
+    },
+    {
+      "drug_id": 2415,
+      "drug_name": "Мелоксикам Апиценна суспензия",
+      "field": "animal_specific.Собаки",
+      "vetvoice_value": null,
+      "source_value": {
+        "dose_per_kg": 0.3,
+        "dose_unit": "мг/кг",
+        "frequency": "",
+        "method": "подкожно",
+        "course_days": "",
+        "notes": "однократная инъекция 0,3 мг/кг подкожно. Была доказана безопасность и эффективность данной дозировки. При применении в данной дозировке не рекомендуется повторный; условии однократного введения; начальная доза составляет 0,1 мг/кг перорально, каждые 24 часа, Дальнейшая поддерживающая доза составляет 0,05 мг/кг перорально, каждые 24 часа. При отсутствии положительной динами"
+      },
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": {
+        "animal": "Собаки",
+        "data": {
+          "dose_per_kg": 0.3,
+          "dose_unit": "мг/кг",
+          "frequency": "",
+          "method": "подкожно",
+          "course_days": "",
+          "notes": "однократная инъекция 0,3 мг/кг подкожно. Была доказана безопасность и эффективность данной дозировки. При применении в данной дозировке не рекомендуется повторный; условии однократного введения; начальная доза составляет 0,1 мг/кг перорально, каждые 24 часа, Дальнейшая поддерживающая доза составляет 0,05 мг/кг перорально, каждые 24 часа. При отсутствии положительной динами"
+        }
+      },
+      "notes": "vetvoice.animals содержит 'Собаки', но в animal_specific его нет. vetprotocol указывает дозу 0.3 мг/кг."
+    },
+    {
+      "drug_id": 2415,
+      "drug_name": "Мелоксикам Апиценна суспензия",
+      "field": "animals.missing.Кролики",
+      "vetvoice_value": [
+        "Кошки",
+        "Собаки"
+      ],
+      "source_value": "Кролики",
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol знает дозу для Кролики (2.0 мг/кг), но в vetvoice.animals этого вида нет."
+    },
+    {
+      "drug_id": 2415,
+      "drug_name": "Мелоксикам Апиценна суспензия",
+      "field": "animals.missing.Птица",
+      "vetvoice_value": [
+        "Кошки",
+        "Собаки"
+      ],
+      "source_value": "Птица",
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol знает дозу для Птица (1.0 мг/кг), но в vetvoice.animals этого вида нет."
+    },
+    {
+      "drug_id": 2415,
+      "drug_name": "Мелоксикам Апиценна суспензия",
+      "field": "animals.missing.Свиньи",
+      "vetvoice_value": [
+        "Кошки",
+        "Собаки"
+      ],
+      "source_value": "Свиньи",
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol знает дозу для Свиньи (0.4 мг/кг), но в vetvoice.animals этого вида нет."
+    },
+    {
+      "drug_id": 2417,
+      "drug_name": "Мобивет 2%",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 0.2,
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": 0.2,
+      "notes": "vetprotocol указывает дозу 0.2 мг/кг для Собаки"
+    },
+    {
+      "drug_id": 2417,
+      "drug_name": "Мобивет 2%",
+      "field": "animals.missing.Собаки",
+      "vetvoice_value": [
+        "КРС",
+        "Лошади",
+        "Свиньи"
+      ],
+      "source_value": "Собаки",
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol знает дозу для Собаки (0.3 мг/кг), но в vetvoice.animals этого вида нет."
+    },
+    {
+      "drug_id": 2417,
+      "drug_name": "Мобивет 2%",
+      "field": "animals.missing.Кролики",
+      "vetvoice_value": [
+        "КРС",
+        "Лошади",
+        "Свиньи"
+      ],
+      "source_value": "Кролики",
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol знает дозу для Кролики (2.0 мг/кг), но в vetvoice.animals этого вида нет."
+    },
+    {
+      "drug_id": 2417,
+      "drug_name": "Мобивет 2%",
+      "field": "animals.missing.Птица",
+      "vetvoice_value": [
+        "КРС",
+        "Лошади",
+        "Свиньи"
+      ],
+      "source_value": "Птица",
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol знает дозу для Птица (1.0 мг/кг), но в vetvoice.animals этого вида нет."
+    },
+    {
+      "drug_id": 2417,
+      "drug_name": "Мобивет 2%",
+      "field": "animal_specific.Свиньи",
+      "vetvoice_value": null,
+      "source_value": {
+        "dose_per_kg": 0.4,
+        "dose_unit": "мг/кг",
+        "frequency": "каждые 24 ч",
+        "method": "внутрь",
+        "course_days": "",
+        "notes": ""
+      },
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": {
+        "animal": "Свиньи",
+        "data": {
+          "dose_per_kg": 0.4,
+          "dose_unit": "мг/кг",
+          "frequency": "каждые 24 ч",
+          "method": "внутрь",
+          "course_days": "",
+          "notes": ""
+        }
+      },
+      "notes": "vetvoice.animals содержит 'Свиньи', но в animal_specific его нет. vetprotocol указывает дозу 0.4 мг/кг."
+    },
+    {
+      "drug_id": 2418,
+      "drug_name": "Моненза®",
+      "field": "inn",
+      "vetvoice_value": "монензин",
+      "source_value": "монензин, никарбазин",
+      "source": "fsvps",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "МНН различается: vetvoice='монензин', fsvps='монензин, никарбазин' — возможна ошибка"
+    },
+    {
+      "drug_id": 2421,
+      "drug_name": "Монимаг",
+      "field": "inn",
+      "vetvoice_value": "монензин",
+      "source_value": "монензин, никарбазин",
+      "source": "fsvps",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "МНН различается: vetvoice='монензин', fsvps='монензин, никарбазин' — возможна ошибка"
+    },
+    {
+      "drug_id": 2423,
+      "drug_name": "Онсиор®",
+      "field": "contraindications.pregnancy",
+      "vetvoice_value": false,
+      "source_value": true,
+      "source": "fsvps",
+      "severity": "error",
+      "suggested_fix": true,
+      "notes": "fsvps (госреестр) прямо указывает противопоказание при беременности, vetvoice — нет"
+    },
+    {
+      "drug_id": 2424,
+      "drug_name": "Рикарфа®",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 2.0,
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": 2.0,
+      "notes": "vetprotocol указывает дозу 2.0 мг/кг для Собаки"
+    },
+    {
+      "drug_id": 2424,
+      "drug_name": "Рикарфа®",
+      "field": "animal_specific.Собаки",
+      "vetvoice_value": null,
+      "source_value": {
+        "dose_per_kg": 4.0,
+        "dose_unit": "мг/кг",
+        "frequency": "",
+        "method": "",
+        "course_days": "",
+        "notes": "4 мг/кг в/в, п/к. Разрешен только в виде однократной инъекции."
+      },
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": {
+        "animal": "Собаки",
+        "data": {
+          "dose_per_kg": 4.0,
+          "dose_unit": "мг/кг",
+          "frequency": "",
+          "method": "",
+          "course_days": "",
+          "notes": "4 мг/кг в/в, п/к. Разрешен только в виде однократной инъекции."
+        }
+      },
+      "notes": "vetvoice.animals содержит 'Собаки', но в animal_specific его нет. vetprotocol указывает дозу 4.0 мг/кг."
+    },
+    {
+      "drug_id": 2424,
+      "drug_name": "Рикарфа®",
+      "field": "contraindications.pregnancy",
+      "vetvoice_value": false,
+      "source_value": true,
+      "source": "fsvps",
+      "severity": "error",
+      "suggested_fix": true,
+      "notes": "fsvps (госреестр) прямо указывает противопоказание при беременности, vetvoice — нет"
+    },
+    {
+      "drug_id": 2426,
+      "drug_name": "Тиренор",
+      "field": "inn",
+      "vetvoice_value": "метимазол (тиамазол)",
+      "source_value": "метимазол (тиамазол), декспантенол",
+      "source": "fsvps",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "МНН различается: vetvoice='метимазол (тиамазол)', fsvps='метимазол (тиамазол), декспантенол' — возможна ошибка"
+    },
+    {
+      "drug_id": 2428,
+      "drug_name": "Фармаксилин 50",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 7.0,
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": 7.0,
+      "notes": "vetprotocol указывает дозу 7.0 мг/кг для Собаки"
+    },
+    {
+      "drug_id": 2429,
+      "drug_name": "Флориприм 300",
+      "field": "inn",
+      "vetvoice_value": "флорфеникол",
+      "source_value": "флорфеникол, мелоксикам",
+      "source": "fsvps",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "МНН различается: vetvoice='флорфеникол', fsvps='флорфеникол, мелоксикам' — возможна ошибка"
+    },
+    {
+      "drug_id": 2452,
+      "drug_name": "DL-метионин кормовой",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 100.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 100.0 мг/кг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 2458,
+      "drug_name": "L-Аргинин",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 1000.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 1000.0 мг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 2461,
+      "drug_name": "L-Лизин HCL 98,5%",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 500.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 500.0 мг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 2462,
+      "drug_name": "L-Лизин сульфат",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 500.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 500.0 мг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 2484,
+      "drug_name": "Авайла Цинк-L-Селенометионин",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 100.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 100.0 мг/кг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 2507,
+      "drug_name": "Агромин® L-лизин моногидрохлорид",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 500.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 500.0 мг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 2508,
+      "drug_name": "Агромин® L-лизин сульфат",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 500.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 500.0 мг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 2581,
+      "drug_name": "АМИГО",
+      "field": "inn",
+      "vetvoice_value": "амиго",
+      "source_value": "селамектин",
+      "source": "fsvps",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "МНН различается: vetvoice='амиго', fsvps='селамектин' — возможна ошибка"
+    },
+    {
+      "drug_id": 2581,
+      "drug_name": "АМИГО",
+      "field": "side_effects",
+      "vetvoice_value": [],
+      "source_value": [
+        "В редких случаях у кошек в месте нанесения возможно появление алопеции."
+      ],
+      "source": "fsvps",
+      "severity": "warning",
+      "suggested_fix": [
+        "В редких случаях у кошек в месте нанесения возможно появление алопеции."
+      ],
+      "notes": "fsvps указывает побочные действия"
+    },
+    {
+      "drug_id": 2654,
+      "drug_name": "Б-Акт® 100",
+      "field": "inn",
+      "vetvoice_value": "б-акт® 100",
+      "source_value": "флавофосфолипол, Bacillus licheniformis",
+      "source": "fsvps",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "МНН различается: vetvoice='б-акт® 100', fsvps='флавофосфолипол, Bacillus licheniformis' — возможна ошибка"
+    },
+    {
+      "drug_id": 2654,
+      "drug_name": "Б-Акт® 100",
+      "field": "side_effects",
+      "vetvoice_value": [],
+      "source_value": [
+        "В соответствии с настоящей инструкцией, как правило, не наблюдается."
+      ],
+      "source": "fsvps",
+      "severity": "warning",
+      "suggested_fix": [
+        "В соответствии с настоящей инструкцией, как правило, не наблюдается."
+      ],
+      "notes": "fsvps указывает побочные действия"
+    },
+    {
+      "drug_id": 2656,
+      "drug_name": "Баксин-КД",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 10.0,
+      "source": "vetlek",
+      "severity": "warning",
+      "suggested_fix": 10.0,
+      "notes": "vetlek указывает дозу: ДОЗЫ И СПОСОБ ПРИМЕНЕНИЯ Необходимую дозу лекарственного средства смешивают с небольшим количеством корма или питья (воды, молока, температура не выше 30°С) и назначают животным ежедневно один раз в д"
+    },
+    {
+      "drug_id": 2656,
+      "drug_name": "Баксин-КД",
+      "field": "animal_specific.КРС",
+      "vetvoice_value": null,
+      "source_value": {
+        "dose_per_kg": 10.0,
+        "dose_unit": "мг/кг"
+      },
+      "source": "vetlek",
+      "severity": "warning",
+      "suggested_fix": {
+        "animal": "КРС",
+        "data": {
+          "dose_per_kg": 10.0,
+          "dose_unit": "мг/кг"
+        }
+      },
+      "notes": "vetvoice.animals содержит 'КРС', но в animal_specific его нет. vetlek указывает ~10.0 мг/кг."
+    },
+    {
+      "drug_id": 2656,
+      "drug_name": "Баксин-КД",
+      "field": "animal_specific.Собаки",
+      "vetvoice_value": null,
+      "source_value": {
+        "dose_per_kg": 5.0,
+        "dose_unit": "мг/кг"
+      },
+      "source": "vetlek",
+      "severity": "warning",
+      "suggested_fix": {
+        "animal": "Собаки",
+        "data": {
+          "dose_per_kg": 5.0,
+          "dose_unit": "мг/кг"
+        }
+      },
+      "notes": "vetvoice.animals содержит 'Собаки', но в animal_specific его нет. vetlek указывает ~5.0 мг/кг."
+    },
+    {
+      "drug_id": 2656,
+      "drug_name": "Баксин-КД",
+      "field": "animal_specific.Кошки",
+      "vetvoice_value": null,
+      "source_value": {
+        "dose_per_kg": 5.0,
+        "dose_unit": "мг/кг"
+      },
+      "source": "vetlek",
+      "severity": "warning",
+      "suggested_fix": {
+        "animal": "Кошки",
+        "data": {
+          "dose_per_kg": 5.0,
+          "dose_unit": "мг/кг"
+        }
+      },
+      "notes": "vetvoice.animals содержит 'Кошки', но в animal_specific его нет. vetlek указывает ~5.0 мг/кг."
+    },
+    {
+      "drug_id": 2656,
+      "drug_name": "Баксин-КД",
+      "field": "animal_specific.Птица",
+      "vetvoice_value": null,
+      "source_value": {
+        "dose_per_kg": 7.0,
+        "dose_unit": "мг/кг"
+      },
+      "source": "vetlek",
+      "severity": "warning",
+      "suggested_fix": {
+        "animal": "Птица",
+        "data": {
+          "dose_per_kg": 7.0,
+          "dose_unit": "мг/кг"
+        }
+      },
+      "notes": "vetvoice.animals содержит 'Птица', но в animal_specific его нет. vetlek указывает ~7.0 мг/кг."
+    },
+    {
+      "drug_id": 2656,
+      "drug_name": "Баксин-КД",
+      "field": "animal_specific.Пушные звери",
+      "vetvoice_value": null,
+      "source_value": {
+        "dose_per_kg": 5.0,
+        "dose_unit": "мг/кг"
+      },
+      "source": "vetlek",
+      "severity": "warning",
+      "suggested_fix": {
+        "animal": "Пушные звери",
+        "data": {
+          "dose_per_kg": 5.0,
+          "dose_unit": "мг/кг"
+        }
+      },
+      "notes": "vetvoice.animals содержит 'Пушные звери', но в animal_specific его нет. vetlek указывает ~5.0 мг/кг."
+    },
+    {
+      "drug_id": 2698,
+      "drug_name": "БИОКС",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 100.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 100.0 мг/кг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 2764,
+      "drug_name": "Бута",
+      "field": "inn",
+      "vetvoice_value": "бута",
+      "source_value": "бутафосфан, цианокобаламин",
+      "source": "fsvps",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "МНН различается: vetvoice='бута', fsvps='бутафосфан, цианокобаламин' — возможна ошибка"
+    },
+    {
+      "drug_id": 2764,
+      "drug_name": "Бута",
+      "field": "side_effects",
+      "vetvoice_value": [],
+      "source_value": [
+        "Не наблюдается.",
+        "При индивидуальной повышенной чувствительности животного к компонентам препарата и проявлении аллергических реакций применение препарата прекращают и животному назначают антигистаминные и симптоматические средства."
+      ],
+      "source": "fsvps",
+      "severity": "warning",
+      "suggested_fix": [
+        "Не наблюдается.",
+        "При индивидуальной повышенной чувствительности животного к компонентам препарата и проявлении аллергических реакций применение препарата прекращают и животному назначают антигистаминные и симптоматические средства."
+      ],
+      "notes": "fsvps указывает побочные действия"
+    },
+    {
+      "drug_id": 2825,
+      "drug_name": "Винка",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 11.5,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 11.5 мг/м2 для Собаки"
+    },
+    {
+      "drug_id": 2840,
+      "drug_name": "Витамин АД3ЕСК",
+      "field": "inn",
+      "vetvoice_value": "витамин ад3еск",
+      "source_value": "витамин А, витамин Д3, витамин Е",
+      "source": "fsvps",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "МНН различается: vetvoice='витамин ад3еск', fsvps='витамин А, витамин Д3, витамин Е' — возможна ошибка"
+    },
+    {
+      "drug_id": 2841,
+      "drug_name": "Витамин В12 1% кормовой",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 250.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 250.0 мг/кг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 2841,
+      "drug_name": "Витамин В12 1% кормовой",
+      "field": "animal_specific.Птица",
+      "vetvoice_value": null,
+      "source_value": {
+        "dose_per_kg": 35.0,
+        "dose_unit": "мг/кг",
+        "frequency": "1 раз в день",
+        "method": "внутрь",
+        "course_days": "",
+        "notes": "65-125 мг/сутки в/м"
+      },
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": {
+        "animal": "Птица",
+        "data": {
+          "dose_per_kg": 35.0,
+          "dose_unit": "мг/кг",
+          "frequency": "1 раз в день",
+          "method": "внутрь",
+          "course_days": "",
+          "notes": "65-125 мг/сутки в/м"
+        }
+      },
+      "notes": "vetvoice.animals содержит 'Птица', но в animal_specific его нет. vetprotocol указывает дозу 35.0 мг/кг."
+    },
+    {
+      "drug_id": 2866,
+      "drug_name": "Габа",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 20.0,
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": 20.0,
+      "notes": "vetprotocol указывает дозу 20.0 мг/кг для Собаки"
+    },
+    {
+      "drug_id": 2866,
+      "drug_name": "Габа",
+      "field": "animals.missing.Собаки",
+      "vetvoice_value": [
+        "КРС",
+        "Свиньи",
+        "Птица"
+      ],
+      "source_value": "Собаки",
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol знает дозу для Собаки (30.0 мг/кг), но в vetvoice.animals этого вида нет."
+    },
+    {
+      "drug_id": 2866,
+      "drug_name": "Габа",
+      "field": "animals.missing.Кролики",
+      "vetvoice_value": [
+        "КРС",
+        "Свиньи",
+        "Птица"
+      ],
+      "source_value": "Кролики",
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol знает дозу для Кролики (50.0 мг/кг), но в vetvoice.animals этого вида нет."
+    },
+    {
+      "drug_id": 2866,
+      "drug_name": "Габа",
+      "field": "inn",
+      "vetvoice_value": "габа",
+      "source_value": "габапентин",
+      "source": "fsvps",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "МНН различается: vetvoice='габа', fsvps='габапентин' — возможна ошибка"
+    },
+    {
+      "drug_id": 2866,
+      "drug_name": "Габа",
+      "field": "side_effects",
+      "vetvoice_value": [],
+      "source_value": [
+        "При применении лекарственного препарата в соответствии с инструкцией побочных явлений и осложнений, как\nправило, не наблюдается."
+      ],
+      "source": "fsvps",
+      "severity": "warning",
+      "suggested_fix": [
+        "При применении лекарственного препарата в соответствии с инструкцией побочных явлений и осложнений, как\nправило, не наблюдается."
+      ],
+      "notes": "fsvps указывает побочные действия"
+    },
+    {
+      "drug_id": 2908,
+      "drug_name": "Детокс +",
+      "field": "inn",
+      "vetvoice_value": "детокс +",
+      "source_value": "натрия тиосульфат, повидон (поливинилпирролидон)",
+      "source": "fsvps",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "МНН различается: vetvoice='детокс +', fsvps='натрия тиосульфат, повидон (поливинилпирролидон)' — возможна ошибка"
+    },
+    {
+      "drug_id": 2908,
+      "drug_name": "Детокс +",
+      "field": "side_effects",
+      "vetvoice_value": [],
+      "source_value": [
+        "При применении в соответствии с настоящей инструкцией побочных явлений и осложнений, как правило, не наблюдается."
+      ],
+      "source": "fsvps",
+      "severity": "warning",
+      "suggested_fix": [
+        "При применении в соответствии с настоящей инструкцией побочных явлений и осложнений, как правило, не наблюдается."
+      ],
+      "notes": "fsvps указывает побочные действия"
+    },
+    {
+      "drug_id": 2919,
+      "drug_name": "Донгсяо L-Аргинин",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 1000.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 1000.0 мг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 2941,
+      "drug_name": "ИННОВИТ® Витамин В12 кормовая добавка 1%",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 250.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 250.0 мг/кг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 2941,
+      "drug_name": "ИННОВИТ® Витамин В12 кормовая добавка 1%",
+      "field": "animal_specific.Птица",
+      "vetvoice_value": null,
+      "source_value": {
+        "dose_per_kg": 35.0,
+        "dose_unit": "мг/кг",
+        "frequency": "1 раз в день",
+        "method": "внутрь",
+        "course_days": "",
+        "notes": "65-125 мг/сутки в/м"
+      },
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": {
+        "animal": "Птица",
+        "data": {
+          "dose_per_kg": 35.0,
+          "dose_unit": "мг/кг",
+          "frequency": "1 раз в день",
+          "method": "внутрь",
+          "course_days": "",
+          "notes": "65-125 мг/сутки в/м"
+        }
+      },
+      "notes": "vetvoice.animals содержит 'Птица', но в animal_specific его нет. vetprotocol указывает дозу 35.0 мг/кг."
+    },
+    {
+      "drug_id": 2996,
+      "drug_name": "КемТРЕЙС пропионат цинка 27 сухой",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 3.0,
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": 3.0,
+      "notes": "vetprotocol указывает дозу 3.0 мг/кг для Собаки"
+    },
+    {
+      "drug_id": 2996,
+      "drug_name": "КемТРЕЙС пропионат цинка 27 сухой",
+      "field": "animals.missing.Собаки",
+      "vetvoice_value": [
+        "КРС",
+        "МРС",
+        "Птица"
+      ],
+      "source_value": "Собаки",
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol знает дозу для Собаки (10.0 мг/кг), но в vetvoice.animals этого вида нет."
+    },
+    {
+      "drug_id": 3015,
+      "drug_name": "Комбикормовая добавка 1,0 % Цианокобаламин (Витамин В12) порошок",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 250.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 250.0 мг/кг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 3015,
+      "drug_name": "Комбикормовая добавка 1,0 % Цианокобаламин (Витамин В12) порошок",
+      "field": "animal_specific.Птица",
+      "vetvoice_value": null,
+      "source_value": {
+        "dose_per_kg": 35.0,
+        "dose_unit": "мг/кг",
+        "frequency": "1 раз в день",
+        "method": "внутрь",
+        "course_days": "",
+        "notes": "65-125 мг/сутки в/м"
+      },
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": {
+        "animal": "Птица",
+        "data": {
+          "dose_per_kg": 35.0,
+          "dose_unit": "мг/кг",
+          "frequency": "1 раз в день",
+          "method": "внутрь",
+          "course_days": "",
+          "notes": "65-125 мг/сутки в/м"
+        }
+      },
+      "notes": "vetvoice.animals содержит 'Птица', но в animal_specific его нет. vetprotocol указывает дозу 35.0 мг/кг."
+    },
+    {
+      "drug_id": 3016,
+      "drug_name": "Комплекс Б",
+      "field": "inn",
+      "vetvoice_value": "комплекс б",
+      "source_value": "комплекс бактериофагов Фагоутерин",
+      "source": "fsvps",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "МНН различается: vetvoice='комплекс б', fsvps='комплекс бактериофагов Фагоутерин' — возможна ошибка"
+    },
+    {
+      "drug_id": 3016,
+      "drug_name": "Комплекс Б",
+      "field": "side_effects",
+      "vetvoice_value": [],
+      "source_value": [
+        "Побочных явлений и осложнений при применении лекарственного препарата не отмечено."
+      ],
+      "source": "fsvps",
+      "severity": "warning",
+      "suggested_fix": [
+        "Побочных явлений и осложнений при применении лекарственного препарата не отмечено."
+      ],
+      "notes": "fsvps указывает побочные действия"
+    },
+    {
+      "drug_id": 3019,
+      "drug_name": "Концентрат кормовой \"Арвитол Витамин В12 1% защищенный",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 250.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 250.0 мг/кг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 3019,
+      "drug_name": "Концентрат кормовой \"Арвитол Витамин В12 1% защищенный",
+      "field": "animal_specific.Птица",
+      "vetvoice_value": null,
+      "source_value": {
+        "dose_per_kg": 35.0,
+        "dose_unit": "мг/кг",
+        "frequency": "1 раз в день",
+        "method": "внутрь",
+        "course_days": "",
+        "notes": "65-125 мг/сутки в/м"
+      },
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": {
+        "animal": "Птица",
+        "data": {
+          "dose_per_kg": 35.0,
+          "dose_unit": "мг/кг",
+          "frequency": "1 раз в день",
+          "method": "внутрь",
+          "course_days": "",
+          "notes": "65-125 мг/сутки в/м"
+        }
+      },
+      "notes": "vetvoice.animals содержит 'Птица', но в animal_specific его нет. vetprotocol указывает дозу 35.0 мг/кг."
+    },
+    {
+      "drug_id": 3119,
+      "drug_name": "ЛЮБИМИКС® L-лизин HCL",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 500.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 500.0 мг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 3230,
+      "drug_name": "НЕОЗИМ® Ксилан 1000",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 100.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 100.0 мкг/кг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 3230,
+      "drug_name": "НЕОЗИМ® Ксилан 1000",
+      "field": "inn",
+      "vetvoice_value": "неозим® ксилан 1000",
+      "source_value": "ксилазин",
+      "source": "fsvps",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "МНН различается: vetvoice='неозим® ксилан 1000', fsvps='ксилазин' — возможна ошибка"
+    },
+    {
+      "drug_id": 3253,
+      "drug_name": "Нутразе Ксилам",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 100.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 100.0 мкг/кг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 3253,
+      "drug_name": "Нутразе Ксилам",
+      "field": "inn",
+      "vetvoice_value": "нутразе ксилам",
+      "source_value": "ксилазин",
+      "source": "fsvps",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "МНН различается: vetvoice='нутразе ксилам', fsvps='ксилазин' — возможна ошибка"
+    },
+    {
+      "drug_id": 3254,
+      "drug_name": "Нутразе Ксилам 500",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 100.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 100.0 мкг/кг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 3254,
+      "drug_name": "Нутразе Ксилам 500",
+      "field": "inn",
+      "vetvoice_value": "нутразе ксилам 500",
+      "source_value": "ксилазин",
+      "source": "fsvps",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "МНН различается: vetvoice='нутразе ксилам 500', fsvps='ксилазин' — возможна ошибка"
+    },
+    {
+      "drug_id": 3263,
+      "drug_name": "Окись цинка кормовая",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 3.0,
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": 3.0,
+      "notes": "vetprotocol указывает дозу 3.0 мг/кг для Собаки"
+    },
+    {
+      "drug_id": 3263,
+      "drug_name": "Окись цинка кормовая",
+      "field": "animals.missing.Собаки",
+      "vetvoice_value": [
+        "КРС",
+        "Свиньи",
+        "Птица"
+      ],
+      "source_value": "Собаки",
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol знает дозу для Собаки (10.0 мг/кг), но в vetvoice.animals этого вида нет."
+    },
+    {
+      "drug_id": 3264,
+      "drug_name": "Оксид цинка 50% (HORiZnO)",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 3.0,
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": 3.0,
+      "notes": "vetprotocol указывает дозу 3.0 мг/кг для Собаки"
+    },
+    {
+      "drug_id": 3264,
+      "drug_name": "Оксид цинка 50% (HORiZnO)",
+      "field": "animals.missing.Собаки",
+      "vetvoice_value": [
+        "Свиньи",
+        "Птица"
+      ],
+      "source_value": "Собаки",
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol знает дозу для Собаки (10.0 мг/кг), но в vetvoice.animals этого вида нет."
+    },
+    {
+      "drug_id": 3294,
+      "drug_name": "ОРФФА Витамин В12 0,1%",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 250.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 250.0 мг/кг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 3294,
+      "drug_name": "ОРФФА Витамин В12 0,1%",
+      "field": "animal_specific.Птица",
+      "vetvoice_value": null,
+      "source_value": {
+        "dose_per_kg": 35.0,
+        "dose_unit": "мг/кг",
+        "frequency": "1 раз в день",
+        "method": "внутрь",
+        "course_days": "",
+        "notes": "65-125 мг/сутки в/м"
+      },
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": {
+        "animal": "Птица",
+        "data": {
+          "dose_per_kg": 35.0,
+          "dose_unit": "мг/кг",
+          "frequency": "1 раз в день",
+          "method": "внутрь",
+          "course_days": "",
+          "notes": "65-125 мг/сутки в/м"
+        }
+      },
+      "notes": "vetvoice.animals содержит 'Птица', но в animal_specific его нет. vetprotocol указывает дозу 35.0 мг/кг."
+    },
+    {
+      "drug_id": 3445,
+      "drug_name": "ПроФито Мультивитамин",
+      "field": "inn",
+      "vetvoice_value": "профито мультивитамин",
+      "source_value": "ретинол, холекальциферол, токоферол, тиамин, рибофлавин, пиридоксин, никотинамид, декспантенол, аскорбиновая кислота,  витамин К3",
+      "source": "fsvps",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "МНН различается: vetvoice='профито мультивитамин', fsvps='ретинол, холекальциферол, токоферол, тиамин, рибоф' — возможна ошибка"
+    },
+    {
+      "drug_id": 3445,
+      "drug_name": "ПроФито Мультивитамин",
+      "field": "side_effects",
+      "vetvoice_value": [],
+      "source_value": [
+        "При применении препарата в соответствии с настоящей инструкцией побочных явлений и осложнений, как правило, не отмечается."
+      ],
+      "source": "fsvps",
+      "severity": "warning",
+      "suggested_fix": [
+        "При применении препарата в соответствии с настоящей инструкцией побочных явлений и осложнений, как правило, не отмечается."
+      ],
+      "notes": "fsvps указывает побочные действия"
+    },
+    {
+      "drug_id": 3464,
+      "drug_name": "Реналеттен",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 185.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 185.0 мг/кг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 3496,
+      "drug_name": "Руамин® L-лизин моногидрохлорид",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 500.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 500.0 мг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 3497,
+      "drug_name": "Руамин® L-лизин сульфат",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 500.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 500.0 мг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 3576,
+      "drug_name": "СИКОПОУ 10000-Витамин В12 1%",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 250.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 250.0 мг/кг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 3576,
+      "drug_name": "СИКОПОУ 10000-Витамин В12 1%",
+      "field": "animal_specific.Птица",
+      "vetvoice_value": null,
+      "source_value": {
+        "dose_per_kg": 35.0,
+        "dose_unit": "мг/кг",
+        "frequency": "1 раз в день",
+        "method": "внутрь",
+        "course_days": "",
+        "notes": "65-125 мг/сутки в/м"
+      },
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": {
+        "animal": "Птица",
+        "data": {
+          "dose_per_kg": 35.0,
+          "dose_unit": "мг/кг",
+          "frequency": "1 раз в день",
+          "method": "внутрь",
+          "course_days": "",
+          "notes": "65-125 мг/сутки в/м"
+        }
+      },
+      "notes": "vetvoice.animals содержит 'Птица', но в animal_specific его нет. vetprotocol указывает дозу 35.0 мг/кг."
+    },
+    {
+      "drug_id": 3615,
+      "drug_name": "Сульфат железа моногидрат",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 2.0,
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": 2.0,
+      "notes": "vetprotocol указывает дозу 2.0 мг/кг для Собаки"
+    },
+    {
+      "drug_id": 3616,
+      "drug_name": "Сульфат цинка моногидрат",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 3.0,
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": 3.0,
+      "notes": "vetprotocol указывает дозу 3.0 мг/кг для Собаки"
+    },
+    {
+      "drug_id": 3616,
+      "drug_name": "Сульфат цинка моногидрат",
+      "field": "animals.missing.Собаки",
+      "vetvoice_value": [
+        "КРС",
+        "Свиньи",
+        "Птица"
+      ],
+      "source_value": "Собаки",
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol знает дозу для Собаки (10.0 мг/кг), но в vetvoice.animals этого вида нет."
+    },
+    {
+      "drug_id": 3622,
+      "drug_name": "Таурин",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 250.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 250.0 мг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 3622,
+      "drug_name": "Таурин",
+      "field": "side_effects",
+      "vetvoice_value": [],
+      "source_value": [
+        "При применении в соответствии с настоящей инструкцией побочных явлений и осложнений, как правило, не наблюдается."
+      ],
+      "source": "fsvps",
+      "severity": "warning",
+      "suggested_fix": [
+        "При применении в соответствии с настоящей инструкцией побочных явлений и осложнений, как правило, не наблюдается."
+      ],
+      "notes": "fsvps указывает побочные действия"
+    },
+    {
+      "drug_id": 3647,
+      "drug_name": "Тривитам АД3Е",
+      "field": "inn",
+      "vetvoice_value": "тривитам ад3е",
+      "source_value": "ретинол, колекальциферол, альфа-токоферол",
+      "source": "fsvps",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "МНН различается: vetvoice='тривитам ад3е', fsvps='ретинол, колекальциферол, альфа-токоферол' — возможна ошибка"
+    },
+    {
+      "drug_id": 3647,
+      "drug_name": "Тривитам АД3Е",
+      "field": "side_effects",
+      "vetvoice_value": [],
+      "source_value": [
+        "В соответствии с настоящей инструкцией побочных явлений и осложнений у сельскохозяйственных животных и птицы, как правило, не наблюдается."
+      ],
+      "source": "fsvps",
+      "severity": "warning",
+      "suggested_fix": [
+        "В соответствии с настоящей инструкцией побочных явлений и осложнений у сельскохозяйственных животных и птицы, как правило, не наблюдается."
+      ],
+      "notes": "fsvps указывает побочные действия"
+    },
+    {
+      "drug_id": 3653,
+      "drug_name": "Углеводно-витаминно-минеральный концентрат БиоФорс 100",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 25.0,
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": 25.0,
+      "notes": "vetprotocol указывает дозу 25.0 мг/кг для Собаки"
+    },
+    {
+      "drug_id": 3653,
+      "drug_name": "Углеводно-витаминно-минеральный концентрат БиоФорс 100",
+      "field": "animals.missing.Собаки",
+      "vetvoice_value": [
+        "Свиньи"
+      ],
+      "source_value": "Собаки",
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol знает дозу для Собаки (25.0 мг/кг), но в vetvoice.animals этого вида нет."
+    },
+    {
+      "drug_id": 3698,
+      "drug_name": "Фоливит-Фолиевая Кислота",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 200.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 200.0 мкг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 3742,
+      "drug_name": "ХИАВИТ-ВИТАМИН В1 МОНО",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 250.0,
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol указывает дозу 250.0 мг/кг для Собаки (нереалистичная, не применяем)"
+    },
+    {
+      "drug_id": 3742,
+      "drug_name": "ХИАВИТ-ВИТАМИН В1 МОНО",
+      "field": "animal_specific.Птица",
+      "vetvoice_value": null,
+      "source_value": {
+        "dose_per_kg": 35.0,
+        "dose_unit": "мг/кг",
+        "frequency": "1 раз в день",
+        "method": "внутрь",
+        "course_days": "",
+        "notes": "65-125 мг/сутки в/м"
+      },
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": {
+        "animal": "Птица",
+        "data": {
+          "dose_per_kg": 35.0,
+          "dose_unit": "мг/кг",
+          "frequency": "1 раз в день",
+          "method": "внутрь",
+          "course_days": "",
+          "notes": "65-125 мг/сутки в/м"
+        }
+      },
+      "notes": "vetvoice.animals содержит 'Птица', но в animal_specific его нет. vetprotocol указывает дозу 35.0 мг/кг."
+    },
+    {
+      "drug_id": 3766,
+      "drug_name": "Цинка Глицинат",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 3.0,
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": 3.0,
+      "notes": "vetprotocol указывает дозу 3.0 мг/кг для Собаки"
+    },
+    {
+      "drug_id": 3766,
+      "drug_name": "Цинка Глицинат",
+      "field": "animals.missing.Собаки",
+      "vetvoice_value": [
+        "КРС",
+        "Свиньи",
+        "Птица"
+      ],
+      "source_value": "Собаки",
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol знает дозу для Собаки (10.0 мг/кг), но в vetvoice.animals этого вида нет."
+    },
+    {
+      "drug_id": 3767,
+      "drug_name": "ЦинкоДекс",
+      "field": "dose_per_kg",
+      "vetvoice_value": 0,
+      "source_value": 3.0,
+      "source": "vetprotocol",
+      "severity": "warning",
+      "suggested_fix": 3.0,
+      "notes": "vetprotocol указывает дозу 3.0 мг/кг для Собаки"
+    },
+    {
+      "drug_id": 3767,
+      "drug_name": "ЦинкоДекс",
+      "field": "animals.missing.Собаки",
+      "vetvoice_value": [
+        "Свиньи",
+        "Птица"
+      ],
+      "source_value": "Собаки",
+      "source": "vetprotocol",
+      "severity": "info",
+      "suggested_fix": null,
+      "notes": "vetprotocol знает дозу для Собаки (10.0 мг/кг), но в vetvoice.animals этого вида нет."
     }
   ]
 }
